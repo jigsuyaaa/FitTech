@@ -1,0 +1,166 @@
+
+    :root{
+      --bg: #0f1724;        
+      --surface: #111827;   
+      --muted: #94a3b8;     
+      --accent: #ff6b00;    
+      --accent-2: #00d084;  
+      --glass: rgba(255,255,255,0.03);
+      --card-radius: 12px;
+      --container-width: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #071021 url('https://png.pngtree.com/thumb_back/fh260/background/20230630/pngtree-dark-fitness-room-with-training-equipment-and-black-dumbbells-on-the-image_3698810.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(7, 16, 33, 0.75);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container{
+      width:90%;
+      max-width:var(--container-width);
+      margin:0 auto;
+      padding:20px 0;
+    }
+
+    header{
+      position:sticky;
+      top:0;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      z-index:50;
+      transition: transform 0.35s ease;
+    }
+
+    header.hide {
+      transform: translateY(-100%);
+    }
+
+    header .container{display:flex;align-items:center;gap:16px;}
+    header h1{font-size:18px;margin:0;display:flex;align-items:center;gap:12px;color:var(--accent);}
+    header h1 .brand-icon{background:linear-gradient(135deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:20px}
+
+    nav{margin-left:auto}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:14px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+
+    .menu-toggle{display:none;background:transparent;border:none;color:var(--muted);font-size:18px}
+
+    main{padding:28px 0 90px}
+
+    .hero-section{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+    .hero-section h2{font-size:28px;margin:0 0 8px;color:#fff}
+    .hero-section p{color:var(--muted);margin:0 0 18px}
+
+    .hero-card{background:var(--surface);padding:20px;border-radius:var(--card-radius);box-shadow: 0 6px 18px rgba(3,10,18,0.6);border:1px solid rgba(255,255,255,0.02)}
+
+    .feature-grid{display:flex;flex-direction:column;gap:12px}
+    .feature-card{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:14px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      border:1px solid rgba(255,255,255,0.02);
+      cursor:pointer;
+      transition: all 0.25s ease;
+    }
+    .feature-card:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.08));
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      border-color: rgba(255,107,0,0.2);
+    }
+    .feature-card:hover i {
+      color: var(--accent-2);
+      transform: scale(1.15);
+      transition: all 0.25s ease;
+    }
+    .feature-card i{font-size:20px;color:var(--accent)}
+    .feature-card h3{margin:0;color:#fff;font-size:16px}
+    .feature-card p{margin:0;color:var(--muted);font-size:13px}
+
+    .upload-area{margin-top:16px;padding:18px;border-radius:var(--card-radius);background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      background:transparent;
+      color:var(--muted);
+      cursor:pointer;
+    }
+    .btn:disabled{opacity:0.5;cursor:not-allowed}
+    .primary-btn{
+      background:linear-gradient(90deg,var(--accent),#ff9b57);
+      color:#071021;
+      border:none;
+    }
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,107,0,0.3);
+      transition: all 0.25s ease;
+    }
+    .success-btn{
+      background:linear-gradient(90deg,var(--accent-2),#5af39e);
+      color:#04281a;
+      border:none;
+    }
+    .success-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,215,132,0.3);
+      transition: all 0.25s ease;
+    }
+    .share-btn{background:transparent;color:var(--muted);border:1px dashed rgba(255,255,255,0.04)}
+
+    #uploadBtn:hover {
+      background: rgba(255,255,255,0.06) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,255,255,0.08);
+      transition: all 0.25s ease;
+    }
+
+    .image-preview-container{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    #imagePreview{max-width:100%;max-height:380px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);display:none}
+    #videoPreview{max-width:100%;border-radius:8px;display:none}
+    #previewPlaceholder{color:var(--muted);padding:50px 10px;border-radius:8px;background:rgba(0,0,0,0.12);width:100%;text-align:center}
+
+    .results-area{margin-top:20px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.02)}
+    .result-item{margin-bottom:8px}
+    .result-item strong{color:#fff}
+    .result-description p{color:var(--muted)}
+
+    .history-section{margin-top:30px}
+    .history-list{display:flex;flex-direction:column;gap:12px}
+    .history-item{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .history-item .history-item-header{display:flex;justify-content:space-between;align-items:center}
+
+    footer{padding:24px 0;border-top:1px solid rgba(255,255,255,0.02);margin-top:60px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero-section{grid-template-columns:1fr;}
+      nav{display:none}
+      .menu-toggle{display:inline-flex;margin-left:auto}
+    }

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | FiTech • AI-Powered Predictive Fitness System</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+      <a style="color: #fff;text-decoration: none;display:flex;align-items:center;gap:12px;" href="/">
+        <h1>
+          <span class="brand-icon"><i class="fas fa-dumbbell"></i></span>
+          <span style="color:#fff; font-weight:700;">FiTech</span>
+          <small style="color:var(--muted); font-weight:600; font-size:12px; margin-left:8px;">• AI Predictive Fitness</small>
+        </h1>
+      </a>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#" data-target="home">Home</a></li>
+          <li><a href="#" data-target="detect">Predict</a></li>
+          <li><a href="#" data-target="history">History</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero-section">
+      <div class="hero-card">
+        <h2>Train Smarter — Predict Your Progress with FiTech</h2>
+        <p>FiTech uses machine learning to forecast your performance (1RM, PR timeline, injury risk) and recommends workout adjustments tailored to your body and progress. Use any of the programs below.</p>
+
+        <div class="feature-grid">
+          <div class="feature-card" data-target="detect" data-action="capture">
+            <i class="fas fa-video"></i>
+            <div>
+              <h3>Record Workout</h3>
+              <p>Capture your lifts and technique directly from your device camera.</p>
+            </div>
+          </div>
+
+          <div class="feature-card" data-target="detect" data-action="upload">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <div>
+              <h3>Upload Session</h3>
+              <p>Upload recorded sessions for deeper analysis and progress tracking.</p>
+            </div>
+          </div>
+
+          <div class="feature-card" data-target="history">
+            <i class="fas fa-chart-line"></i>
+            <div>
+              <h3>Track Progress</h3>
+              <p>Visualize trends and see which exercises move the needle.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3 style="margin-top:0;color:var(--accent);">Quick Actions</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:0;">Start recording now or upload a session for instant analysis.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+          <button id="startCameraBtn" class="btn primary-btn"><i class="fas fa-camera"></i> Use Camera</button>
+          <button id="uploadBtn" class="btn" style="background:rgba(255,255,255,0.02);color:#fff;border:none;"><i class="fas fa-upload"></i> Upload Video</button>
+          <button id="analyzeImageBtn" class="btn success-btn" disabled><i class="fas fa-search"></i> Analyze</button>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="detect" class="detection-section">
+      <h2 style="color:#fff">FiTech Fitness System</h2>
+
+      <div class="upload-area">
+        <p style="color:var(--muted)">Select or record a video of your workout for analysis:</p>
+        <input type="file" id="imageInput" accept="image/jpeg,image/jpg,image/png,image/webp">
+
+        <div class="image-preview-container">
+          <div id="loadingSpinner" class="spinner-container" style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><linearGradient id="a12"><stop offset="0" stop-color="#28A745" stop-opacity="0"></stop><stop offset="1" stop-color="#28A745"></stop></linearGradient><circle fill="none" stroke="url(#a12)" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 44 0 44 0 44 0 44 0 360" cx="100" cy="100" r="70" transform-origin="center"><animateTransform type="rotate" attributeName="transform" calcMode="discrete" dur="2" values="360;324;288;252;216;180;144;108;72;36" repeatCount="indefinite"></animateTransform></circle></svg>
+            <p>Analyzing...</p>
+          </div>
+
+          <video id="videoPreview" autoplay playsinline style="display:none"></video>
+          <img id="imagePreview">
+          <p id="previewPlaceholder">No video selected</p>
+          <button id="captureBtn" class="btn" style="display:none;"><i class="fas fa-circle" style="margin: 0!important;"></i></button>
+        </div>
+
+        <button id="analyzeImageBtn" class="btn success-btn" disabled style="margin-top:12px"><i class="fas fa-search"></i> Analyze Video</button>
+      </div>
+
+      <div id="resultsSection" class="results-area" style="display:none;">
+        <h3>Analysis Results</h3>
+        <div class="result-item"><strong>Disease Type:</strong>
+          <span id="diseaseType"></span>
+        </div>
+        <div class="result-item"><strong>Confidence Score:</strong>
+          <span id="confidenceScore"></span>
+        </div>
+
+        <div class="result-description">
+          <h4>Description:</h4>
+          <p id="diseaseDescription"></p>
+        </div>
+
+        <div class="prescription-mitigation">
+          <h4>Prescription:</h4>
+          <ul id="prescription">
+            <li></li>
+          </ul>
+          <h4>Mitigation Strategies:</h4>
+          <ul id="mitigation">
+            <li></li>
+          </ul>
+        </div>
+
+        <button class="btn share-btn">
+          <i class="fas fa-share-alt"></i> Share Results
+        </button>
+      </div>
+
+    </section>
+
+    <section id="history" class="history-section">
+      <h2>Previous Workouts</h2>
+      <div id="historyList" class="history-list"></div>
+      <p id="noHistoryMessage" style="display:none; text-align:center; color:var(--muted)">No previous workouts found.</p>
+    </section>
+    <button id="loadMoreBtn" class="btn" style="display: none; margin: 20px auto 0;">Show More</button>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 FiTech • AI-Powered Predictive Fitness System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div id="imageModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center;">
+    <img id="modalImg" src="" style="object-fit: contain;object-position: center;width:100%; max-height:90%;">
+  </div>
+
+  <script src="script.js"></script>
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const navMenu = document.getElementById("navMenu");
+
+      document.querySelectorAll("#navMenu a[data-target]").forEach((menuItem) => {
+        menuItem.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("data-target");
+          const targetSection = document.getElementById(targetId);
+
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+
+          navMenu.classList.remove("show");
+        });
+      });
+
+      const hash = window.location.hash;
+      if (hash) {
+        const sectionId = hash.substring(1); 
+        const targetSection = document.getElementById(sectionId);
+
+        if (targetSection) {
+          setTimeout(() => {
+            targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 100);
+        }
+      }
+    });
+  </script>
+
+  <script>
+    document.querySelectorAll('.feature-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const targetId = card.getAttribute('data-target');
+        const actionType = card.getAttribute('data-action');
+        const targetSection = document.getElementById(targetId);
+
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        if (actionType === 'capture') {
+          document.getElementById('startCameraBtn').click();
+        } else if (actionType === 'upload') {
+          document.getElementById('uploadBtn').click();
+        }
+        if (targetId === 'analytics') {
+          window.location.href = '/analytics';
+        } else if (targetId === 'information') {
+          window.location.href = '/information';
+        }
+      });
+    });
+  </script>
+
+  <!-- Scroll-aware header script -->
+  <script>
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll <= 0) {
+        document.querySelector('header').classList.remove('hide');
+        return;
+      }
+      if (currentScroll > lastScroll && !document.querySelector('header').classList.contains('hide')) {
+        document.querySelector('header').classList.add('hide');
+      } else if (currentScroll < lastScroll && document.querySelector('header').classList.contains('hide')) {
+        document.querySelector('header').classList.remove('hide');
+      }
+      lastScroll = currentScroll;
+    });
+  </script>
+
+</body>
+</html>
